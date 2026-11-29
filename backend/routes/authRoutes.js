@@ -1,0 +1,51 @@
+const express = require('express');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+const Account = require('../models/Account');
+const router = express.Router();
+// POST /api/auth/register
+router.post('/register', async (req, res) => {
+ try {
+ const { fullName, email, password, phone, nationalId, role } = req.body;
+ const existingUser = await User.findOne({ email });
+ if (existingUser) return res.status(400).json({ message: 'Email already registered' });
+ const hashedPassword = await bcrypt.hash(password, 10);
+ const user = await User.create({
+ fullName, email, password: hashedPassword, phone, nationalId, role: role || 'customer'
+ });
+ // Automatically create a 10-digit Savings Account for new customers
+ const accountNumber = '20' + Math.floor(10000000 + Math.random() * 90000000);
+ const account = await Account.create({ accountNumber, userId: user._id });
+ res.status(201).json({
+ message: 'Registration successful',
+ user: { id: user._id, fullName: user.fullName, role: user.role },
+ accountNumber: account.accountNumber
+ });
+ } catch (error) {
+ res.status(500).json({ message: error.message });
+ }
+});
+
+// POST /api/auth/login
+router.post('/login', async (req, res) => {
+ try {
+ const { email, password } = req.body;
+ const user = await User.findOne({ email });
+ if (!user || !(await bcrypt.compare(password, user.password))) {
+ return res.status(401).json({ message: 'Invalid email or password' });
+ }
+ const token = jwt.sign(
+ { id: user._id, role: user.role },
+ process.env.JWT_SECRET,
+ { expiresIn: '1d' }
+ );
+ res.json({
+ token,
+ user: { id: user._id, fullName: user.fullName, email: user.email, role: user.role }
+ });
+ } catch (error) {
+ res.status(500).json({ message: error.message });
+ }
+});
+module.exports = router;

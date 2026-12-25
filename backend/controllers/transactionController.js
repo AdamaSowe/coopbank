@@ -1,5 +1,5 @@
-const Account = require('../models/account');
-const Transaction = require('../models/transaction');
+const Account = require('../models/Account');
+const Transaction = require('../models/Transaction');
 
 const makeRef = () =>
   'TXN-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900);

@@ -1,7 +1,7 @@
 const express = require('express');
-const Loan = require('../models/loan');
+const Loan = require('../models/Loan');
 const Account = require('../models/Account');
-const Transaction = require('../models/transaction');
+const Transaction = require('../models/Transaction');
 const { protect, authorizeRoles } = require('../middleware/auth');
 const router = express.Router();
 

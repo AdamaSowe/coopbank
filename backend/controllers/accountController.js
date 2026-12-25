@@ -1,4 +1,4 @@
-const Account = require('../models/account');
+const Account = require('../models/Account');
 
 // @desc    Get logged-in customer's account(s)
 // @route   GET /api/accounts/my-account

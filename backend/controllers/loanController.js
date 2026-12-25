@@ -1,6 +1,6 @@
-const Loan = require('../models/loan');
-const Account = require('../models/account');
-const Transaction = require('../models/transaction');
+const Loan = require('../models/Loan');
+const Account = require('../models/Account');
+const Transaction = require('../models/Transaction');
 
 // @desc    Apply for a loan (Customer)
 // @route   POST /api/loans/apply

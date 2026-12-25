@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const User = require('../models/user');
-const Account = require('../models/account');
+const User = require('../models/User');
+const Account = require('../models/Account');
 
 // @desc    Register a new user & auto-create Savings account for customers
 // @route   POST /api/auth/register
